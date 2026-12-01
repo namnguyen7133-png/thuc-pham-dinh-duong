@@ -3,209 +3,560 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01_THUC_PHAM_DINH_DUONG — Mục lục HTML</title>
+  <title>Tìm kiếm & Nghe đọc - thuc-pham-dinh-duong</title>
   <style>
     :root {
-      --bg: #f4f7f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --highlight: #f2cc60;
+      --highlight-bg: rgba(242, 204, 96, 0.25);
+      --reading-bg: rgba(88, 166, 255, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 48px;
+      line-height: 1.65;
     }
     .container {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 20px 16px 80px;
     }
-    .header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.18);
-      margin-bottom: 18px;
-    }
-    .header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .header p {
-      font-size: 0.92rem;
-      opacity: 0.92;
-    }
-    .toolbar {
+    header {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
     }
-    .search-box {
-      flex: 1 1 280px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-    .badge {
-      background: var(--accent-soft);
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
       color: var(--accent);
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      white-space: nowrap;
     }
-    .warn {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      padding: 10px 14px;
-      border-radius: 10px;
+    header p {
+      margin: 0;
+      color: var(--muted);
       font-size: 0.88rem;
+    }
+    .edge-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-edge {
+      background: #0078d4;
+      border-color: #0078d4;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-edge:hover { background: #106ebe; color: #fff; }
+    .btn-primary {
+      background: var(--green);
+      border-color: rgba(240, 246, 252, 0.1);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--green-hover); color: #fff; }
+
+    .guide-box {
+      display: none;
+      background: rgba(0, 120, 212, 0.12);
+      border: 1px solid #0078d4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .guide-box.show { display: block; }
+
+    .search-box {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-    .item {
+    .input-row {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .options {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .tts-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
-    .item:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      max-width: 240px;
     }
-    .item-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: #0f172a;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-    .item-file {
-      font-size: 0.8rem;
+    .status {
+      font-size: 0.86rem;
       color: var(--muted);
-      word-break: break-all;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .item-meta {
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .file-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .file-badge:hover, .file-badge.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .result-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .empty {
-      text-align: center;
-      padding: 36px 16px;
+    .result-title {
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .result-title:hover { text-decoration: underline; }
+    .match-count {
+      font-size: 0.8rem;
       color: var(--muted);
-      background: var(--card);
-      border-radius: 12px;
-      border: 1px dashed #cbd5e1;
+    }
+    .snippet {
+      font-size: 0.96rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border-bottom: 1px dashed #262c34;
+      white-space: pre-wrap;
+      word-break: break-word;
+      cursor: pointer;
+    }
+    .snippet.reading {
+      background: var(--reading-bg);
+      border-left: 3px solid var(--accent);
+    }
+    .snippet:last-child { border-bottom: none; }
+    .line-num {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-right: 8px;
+      user-select: none;
+    }
+    mark {
+      background: var(--highlight-bg);
+      color: var(--highlight);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>01_THUC_PHAM_DINH_DUONG</h1>
-      <p>Kho lưu trữ: namnguyen7133-png/thuc-pham-dinh-duong • Tổng số tệp HTML: 109</p>
-    </div>
-    
-    <div class="toolbar">
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="Gõ từ khóa để lọc nhanh tệp HTML..." autocomplete="off" />
+    <header>
+      <div>
+        <h1>Tra cứu & Nghe đọc: thuc-pham-dinh-duong</h1>
+        <p>Kho của <strong>namnguyen7133-png</strong> — Tìm ký tự/từ khóa nhanh và đọc bằng Edge.</p>
       </div>
-      <div id="countBadge" class="badge">Hiển thị 109 / 109 tệp</div>
+      <div class="edge-actions">
+        <button class="btn btn-edge" id="openEdgePcBtn" type="button">💻 Mở Edge (Máy tính)</button>
+        <button class="btn btn-edge" id="openEdgeMobileBtn" type="button">📱 Voice Aloud Edge (Điện thoại)</button>
+      </div>
+    </header>
+
+    <div class="guide-box" id="guideBox">
+      <strong>Hướng dẫn bật Đọc to (Voice Aloud) trên Edge:</strong><br/>
+      • <strong>Máy tính:</strong> Nhấn <code>Ctrl + Shift + U</code> hoặc bấm biểu tượng chữ <b>A</b> có sóng âm ở thanh địa chỉ.<br/>
+      • <strong>Điện thoại:</strong> Link đã được sao chép & thử mở bằng Microsoft Edge; bấm <b>Menu (☰ / ...)</b> ở thanh dưới → chọn <b>Đọc to (Read aloud)</b>.
     </div>
-    <div id="listGrid" class="grid"></div>
-    <div id="emptyState" class="empty" style="display:none;">Không tìm thấy tệp HTML phù hợp với từ khóa.</div>
+
+    <div class="tts-bar">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ Đọc nội dung</button>
+      <button class="btn" id="pauseBtn" type="button">⏸ Tạm dừng</button>
+      <button class="btn" id="stopBtn" type="button">⏹ Dừng</button>
+      <select id="voiceSelect"></select>
+      <select id="rateSelect">
+        <option value="0.85">0.85x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+        <option value="1.3">1.3x</option>
+      </select>
+    </div>
+
+    <div class="search-box">
+      <div class="input-row">
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa hoặc ký tự cần tìm..." autocomplete="off" />
+        <button class="btn" id="clearBtn" type="button">Xóa</button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="ignoreAccents" checked /> Tìm không phân biệt dấu tiếng Việt</label>
+        <label><input type="checkbox" id="caseSensitive" /> Phân biệt chữ HOA / thường</label>
+      </div>
+    </div>
+
+    <div class="status" id="status">Đang tải danh sách tệp từ GitHub...</div>
+    <div class="file-list" id="fileList"></div>
+    <div id="results"></div>
   </div>
 
   <script>
-    const ITEMS = [{"name": "CACH_TINH_GIA_VON_MON_AN_NHA_HANG.html", "title": "CACH TINH GIA VON MON AN NHA HANG", "rel_path": "CACH_TINH_GIA_VON_MON_AN_NHA_HANG.html", "size_text": "40.3 KB"}, {"name": "Chu_Kỳ_Thực_Phẩm_&_Thực_Vật.html", "title": "Chu Kỳ Thực Phẩm & Thực Vật", "rel_path": "Chu_Kỳ_Thực_Phẩm_&_Thực_Vật.html", "size_text": "40.5 KB"}, {"name": "Loc_Du_Lieu.html", "title": "Loc Du Lieu", "rel_path": "Loc_Du_Lieu.html", "size_text": "4.2 KB"}, {"name": "Sổ_Tay_Dinh_Dưỡng.html", "title": "Sổ Tay Dinh Dưỡng", "rel_path": "Sổ_Tay_Dinh_Dưỡng.html", "size_text": "106.7 KB"}, {"name": "THO_NGU_HANH.html", "title": "THO NGU HANH", "rel_path": "THO_NGU_HANH.html", "size_text": "2.7 KB"}, {"name": "THỰC_PHẨM_TỦ_LẠNH_-_01.html", "title": "THỰC PHẨM TỦ LẠNH   01", "rel_path": "THỰC_PHẨM_TỦ_LẠNH_-_01.html", "size_text": "95.0 KB"}, {"name": "THỰC_PHẨM_TỦ_LẠNH_-_can_chi.html", "title": "THỰC PHẨM TỦ LẠNH   can chi", "rel_path": "THỰC_PHẨM_TỦ_LẠNH_-_can_chi.html", "size_text": "4.7 KB"}, {"name": "THỰC_PHẨM_TỦ_LẠNH_-_thực_phẩm_tủ_lạnh.html", "title": "THỰC PHẨM TỦ LẠNH   thực phẩm tủ lạnh", "rel_path": "THỰC_PHẨM_TỦ_LẠNH_-_thực_phẩm_tủ_lạnh.html", "size_text": "24.4 KB"}, {"name": "Triệu_chứng_thực_phẩm.html", "title": "Triệu chứng thực phẩm", "rel_path": "Triệu_chứng_thực_phẩm.html", "size_text": "17.8 KB"}, {"name": "TyLeLTV_CAC.html", "title": "TyLeLTV CAC", "rel_path": "TyLeLTV_CAC.html", "size_text": "19.1 KB"}, {"name": "an-benh-tri.html", "title": "an benh tri", "rel_path": "an-benh-tri.html", "size_text": "57.5 KB"}, {"name": "an-uong-am-lich.html", "title": "an uong am lich", "rel_path": "an-uong-am-lich.html", "size_text": "38.4 KB"}, {"name": "an-uong-can-chi.html", "title": "an uong can chi", "rel_path": "an-uong-can-chi.html", "size_text": "31.3 KB"}, {"name": "an_uong_6_hanh.html", "title": "an uong 6 hanh", "rel_path": "an_uong_6_hanh.html", "size_text": "11.7 KB"}, {"name": "an_uong_bo_phan.html", "title": "an uong bo phan", "rel_path": "an_uong_bo_phan.html", "size_text": "7.1 KB"}, {"name": "auongn360.html", "title": "auongn360", "rel_path": "auongn360.html", "size_text": "48.9 KB"}, {"name": "cap-thuc-pham-ky-nhau.html", "title": "cap thuc pham ky nhau", "rel_path": "cap-thuc-pham-ky-nhau.html", "size_text": "19.6 KB"}, {"name": "chay-cho-an-uong.html", "title": "chay cho an uong", "rel_path": "chay-cho-an-uong.html", "size_text": "28.4 KB"}, {"name": "chon-mau-trang-phuc.html", "title": "chon mau trang phuc", "rel_path": "chon-mau-trang-phuc.html", "size_text": "63.1 KB"}, {"name": "chữa_bệnh.html", "title": "chữa bệnh", "rel_path": "chữa_bệnh.html", "size_text": "33.8 KB"}, {"name": "game-danh-sach-15-phan.html", "title": "game danh sach 15 phan", "rel_path": "game-danh-sach-15-phan.html", "size_text": "29.0 KB"}, {"name": "game_3.html", "title": "game 3", "rel_path": "game_3.html", "size_text": "7.7 KB"}, {"name": "game_4.html", "title": "game 4", "rel_path": "game_4.html", "size_text": "5.9 KB"}, {"name": "game_5.html", "title": "game 5", "rel_path": "game_5.html", "size_text": "6.5 KB"}, {"name": "gio-i-xe-boi-bay-toi.html", "title": "gio i xe boi bay toi", "rel_path": "gio-i-xe-boi-bay-toi.html", "size_text": "32.2 KB"}, {"name": "gio-la-cq-noitang.html", "title": "gio la cq noitang", "rel_path": "gio-la-cq-noitang.html", "size_text": "18.8 KB"}, {"name": "health_guide_auto_scroll.html", "title": "health guide auto scroll", "rel_path": "health_guide_auto_scroll.html", "size_text": "22.5 KB"}, {"name": "khonguongnuocloc.html", "title": "khonguongnuocloc", "rel_path": "khonguongnuocloc.html", "size_text": "17.6 KB"}, {"name": "lich_van_nien_tra_cuu_ngu_hanh.html", "title": "lich van nien tra cuu ngu hanh", "rel_path": "lich_van_nien_tra_cuu_ngu_hanh.html", "size_text": "99.1 KB"}, {"name": "loc_âm_dương.html", "title": "loc âm dương", "rel_path": "loc_âm_dương.html", "size_text": "21.4 KB"}, {"name": "mon-an-10.html", "title": "mon an 10", "rel_path": "mon-an-10.html", "size_text": "24.4 KB"}, {"name": "mon-an-13.html", "title": "mon an 13", "rel_path": "mon-an-13.html", "size_text": "23.4 KB"}, {"name": "mon-an-16.html", "title": "mon an 16", "rel_path": "mon-an-16.html", "size_text": "21.5 KB"}, {"name": "mon-an-19.html", "title": "mon an 19", "rel_path": "mon-an-19.html", "size_text": "23.3 KB"}, {"name": "mon-an-22.html", "title": "mon an 22", "rel_path": "mon-an-22.html", "size_text": "27.9 KB"}, {"name": "mon-an-25.html", "title": "mon an 25", "rel_path": "mon-an-25.html", "size_text": "28.2 KB"}, {"name": "mon-an-27.html", "title": "mon an 27", "rel_path": "mon-an-27.html", "size_text": "25.7 KB"}, {"name": "mon-an-30.html", "title": "mon an 30", "rel_path": "mon-an-30.html", "size_text": "37.0 KB"}, {"name": "mon-an-33.html", "title": "mon an 33", "rel_path": "mon-an-33.html", "size_text": "39.3 KB"}, {"name": "mon-an-36.html", "title": "mon an 36", "rel_path": "mon-an-36.html", "size_text": "42.0 KB"}, {"name": "mon-an-4.html", "title": "mon an 4", "rel_path": "mon-an-4.html", "size_text": "15.1 KB"}, {"name": "mon-an-6.html", "title": "mon an 6", "rel_path": "mon-an-6.html", "size_text": "39.3 KB"}, {"name": "mon-an-chua-benh-1.html", "title": "mon an chua benh 1", "rel_path": "mon-an-chua-benh-1.html", "size_text": "21.3 KB"}, {"name": "mon-an-chua-benh-10.html", "title": "mon an chua benh 10", "rel_path": "mon-an-chua-benh-10.html", "size_text": "22.6 KB"}, {"name": "mon-an-chua-benh-11.html", "title": "mon an chua benh 11", "rel_path": "mon-an-chua-benh-11.html", "size_text": "22.6 KB"}, {"name": "mon-an-chua-benh-12.html", "title": "mon an chua benh 12", "rel_path": "mon-an-chua-benh-12.html", "size_text": "22.9 KB"}, {"name": "mon-an-chua-benh-13.html", "title": "mon an chua benh 13", "rel_path": "mon-an-chua-benh-13.html", "size_text": "22.9 KB"}, {"name": "mon-an-chua-benh-14.html", "title": "mon an chua benh 14", "rel_path": "mon-an-chua-benh-14.html", "size_text": "25.3 KB"}, {"name": "mon-an-chua-benh-15.html", "title": "mon an chua benh 15", "rel_path": "mon-an-chua-benh-15.html", "size_text": "23.5 KB"}, {"name": "mon-an-chua-benh-2.html", "title": "mon an chua benh 2", "rel_path": "mon-an-chua-benh-2.html", "size_text": "21.5 KB"}, {"name": "mon-an-chua-benh-3.html", "title": "mon an chua benh 3", "rel_path": "mon-an-chua-benh-3.html", "size_text": "21.4 KB"}, {"name": "mon-an-chua-benh-4.html", "title": "mon an chua benh 4", "rel_path": "mon-an-chua-benh-4.html", "size_text": "21.3 KB"}, {"name": "mon-an-chua-benh-5.html", "title": "mon an chua benh 5", "rel_path": "mon-an-chua-benh-5.html", "size_text": "21.2 KB"}, {"name": "mon-an-chua-benh-6.html", "title": "mon an chua benh 6", "rel_path": "mon-an-chua-benh-6.html", "size_text": "22.0 KB"}, {"name": "mon-an-chua-benh-7.html", "title": "mon an chua benh 7", "rel_path": "mon-an-chua-benh-7.html", "size_text": "21.8 KB"}, {"name": "mon-an-chua-benh-8.html", "title": "mon an chua benh 8", "rel_path": "mon-an-chua-benh-8.html", "size_text": "21.8 KB"}, {"name": "mon-an-chua-benh-9.html", "title": "mon an chua benh 9", "rel_path": "mon-an-chua-benh-9.html", "size_text": "21.7 KB"}, {"name": "mon-tscl-3.html", "title": "mon tscl 3", "rel_path": "mon-tscl-3.html", "size_text": "52.0 KB"}, {"name": "mon-tscl-4.html", "title": "mon tscl 4", "rel_path": "mon-tscl-4.html", "size_text": "43.8 KB"}, {"name": "mon-tslc.html", "title": "mon tslc", "rel_path": "mon-tslc.html", "size_text": "23.5 KB"}, {"name": "montscl2.html", "title": "montscl2", "rel_path": "montscl2.html", "size_text": "35.6 KB"}, {"name": "nap_tp_AD.html", "title": "nap tp AD", "rel_path": "nap_tp_AD.html", "size_text": "11.3 KB"}, {"name": "ngay-mac-benh.html", "title": "ngay mac benh", "rel_path": "ngay-mac-benh.html", "size_text": "45.4 KB"}, {"name": "ngu-hanh-an-uong.html", "title": "ngu hanh an uong", "rel_path": "ngu-hanh-an-uong.html", "size_text": "30.0 KB"}, {"name": "ngu-hanh-chua-benh.html", "title": "ngu hanh chua benh", "rel_path": "ngu-hanh-chua-benh.html", "size_text": "21.7 KB"}, {"name": "quanly_suckhoe.html", "title": "quanly suckhoe", "rel_path": "quanly_suckhoe.html", "size_text": "5.0 KB"}, {"name": "quanlyngaytot.html", "title": "quanlyngaytot", "rel_path": "quanlyngaytot.html", "size_text": "25.1 KB"}, {"name": "rau-cu-benh.html", "title": "rau cu benh", "rel_path": "rau-cu-benh.html", "size_text": "41.7 KB"}, {"name": "robot.html", "title": "robot", "rel_path": "robot.html", "size_text": "4.2 KB"}, {"name": "suc-khoe-tinh-cam.html", "title": "suc khoe tinh cam", "rel_path": "suc-khoe-tinh-cam.html", "size_text": "28.3 KB"}, {"name": "tao_prompt_an_uong.html", "title": "tao prompt an uong", "rel_path": "tao_prompt_an_uong.html", "size_text": "6.1 KB"}, {"name": "task_3_Sức_khỏe_time_1330.html", "title": "task 3 Sức khỏe time 1330", "rel_path": "task_3_Sức_khỏe_time_1330.html", "size_text": "870 B"}, {"name": "task_5_Sức_khỏe_time_1330.html", "title": "task 5 Sức khỏe time 1330", "rel_path": "task_5_Sức_khỏe_time_1330.html", "size_text": "870 B"}, {"name": "task_9_Ngũ_hành_time_1542.html", "title": "task 9 Ngũ hành time 1542", "rel_path": "task_9_Ngũ_hành_time_1542.html", "size_text": "868 B"}, {"name": "thap_dinh_duong.html", "title": "thap dinh duong", "rel_path": "thap_dinh_duong.html", "size_text": "6.8 KB"}, {"name": "theo-doi-sk-mua.html", "title": "theo doi sk mua", "rel_path": "theo-doi-sk-mua.html", "size_text": "37.5 KB"}, {"name": "thuc-don-cho-doi-truong.html", "title": "thuc don cho doi truong", "rel_path": "thuc-don-cho-doi-truong.html", "size_text": "22.8 KB"}, {"name": "thuc-don-cho-lai-xe-o-to.html", "title": "thuc don cho lai xe o to", "rel_path": "thuc-don-cho-lai-xe-o-to.html", "size_text": "25.0 KB"}, {"name": "thuc-don-cho-phi-cong.html", "title": "thuc don cho phi cong", "rel_path": "thuc-don-cho-phi-cong.html", "size_text": "21.3 KB"}, {"name": "thuc-don-lai-tau-cano.html", "title": "thuc don lai tau cano", "rel_path": "thuc-don-lai-tau-cano.html", "size_text": "19.2 KB"}, {"name": "thuc-don-nguoi-linh.html", "title": "thuc don nguoi linh", "rel_path": "thuc-don-nguoi-linh.html", "size_text": "5.3 KB"}, {"name": "thuc-don-xe-may.html", "title": "thuc don xe may", "rel_path": "thuc-don-xe-may.html", "size_text": "7.1 KB"}, {"name": "thuc-don-xem-chieu.html", "title": "thuc don xem chieu", "rel_path": "thuc-don-xem-chieu.html", "size_text": "22.9 KB"}, {"name": "thuc-pham-ky-nhau.html", "title": "thuc pham ky nhau", "rel_path": "thuc-pham-ky-nhau.html", "size_text": "16.5 KB"}, {"name": "thuc_an_tong_hop.html", "title": "thuc an tong hop", "rel_path": "thuc_an_tong_hop.html", "size_text": "4.4 KB"}, {"name": "thuc_don.html", "title": "thuc don", "rel_path": "thuc_don.html", "size_text": "12.4 KB"}, {"name": "thuc_don_can_bang.html", "title": "thuc don can bang", "rel_path": "thuc_don_can_bang.html", "size_text": "21.8 KB"}, {"name": "thuc_don_dong_y_2.html", "title": "thuc don dong y 2", "rel_path": "thuc_don_dong_y_2.html", "size_text": "22.9 KB"}, {"name": "thuc_don_dong_y_3.html", "title": "thuc don dong y 3", "rel_path": "thuc_don_dong_y_3.html", "size_text": "22.5 KB"}, {"name": "thuc_don_nguoi_linh.html", "title": "thuc don nguoi linh", "rel_path": "thuc_don_nguoi_linh.html", "size_text": "9.3 KB"}, {"name": "thuc_don_nguoi_linh_2.html", "title": "thuc don nguoi linh 2", "rel_path": "thuc_don_nguoi_linh_2.html", "size_text": "39.9 KB"}, {"name": "thuc_don_nguoi_linh_3.html", "title": "thuc don nguoi linh 3", "rel_path": "thuc_don_nguoi_linh_3.html", "size_text": "14.4 KB"}, {"name": "thucdon_dong_y_1.html", "title": "thucdon dong y 1", "rel_path": "thucdon_dong_y_1.html", "size_text": "17.1 KB"}, {"name": "tiet-khi-mon-an.html", "title": "tiet khi mon an", "rel_path": "tiet-khi-mon-an.html", "size_text": "55.4 KB"}, {"name": "tiet-khi.html", "title": "tiet khi", "rel_path": "tiet-khi.html", "size_text": "73.2 KB"}, {"name": "tinh-can-chi-theo-bang.html", "title": "tinh can chi theo bang", "rel_path": "tinh-can-chi-theo-bang.html", "size_text": "49.7 KB"}, {"name": "trieu_chung_thuc_pham.html", "title": "trieu chung thuc pham", "rel_path": "trieu_chung_thuc_pham.html", "size_text": "16.8 KB"}, {"name": "viec-12-con-giap.html", "title": "viec 12 con giap", "rel_path": "viec-12-con-giap.html", "size_text": "21.4 KB"}, {"name": "web1_man_ngot.html", "title": "web1 man ngot", "rel_path": "web1_man_ngot.html", "size_text": "17.3 KB"}, {"name": "web2_chua_cay.html", "title": "web2 chua cay", "rel_path": "web2_chua_cay.html", "size_text": "15.9 KB"}, {"name": "web3_man_dang.html", "title": "web3 man dang", "rel_path": "web3_man_dang.html", "size_text": "15.5 KB"}, {"name": "web4_chua_ngot.html", "title": "web4 chua ngot", "rel_path": "web4_chua_ngot.html", "size_text": "14.1 KB"}, {"name": "web5_dang_cay.html", "title": "web5 dang cay", "rel_path": "web5_dang_cay.html", "size_text": "13.5 KB"}, {"name": "web6_khoaicam.html", "title": "web6 khoaicam", "rel_path": "web6_khoaicam.html", "size_text": "6.9 KB"}, {"name": "web7_dinhduong.html", "title": "web7 dinhduong", "rel_path": "web7_dinhduong.html", "size_text": "11.8 KB"}, {"name": "web8_anuong.html", "title": "web8 anuong", "rel_path": "web8_anuong.html", "size_text": "22.0 KB"}, {"name": "webdinhduong.html", "title": "webdinhduong", "rel_path": "webdinhduong.html", "size_text": "18.3 KB"}, {"name": "xem-cap-bac.html", "title": "xem cap bac", "rel_path": "xem-cap-bac.html", "size_text": "24.0 KB"}, {"name": "Ăn_uống_6_hành.html", "title": "Ăn uống 6 hành", "rel_path": "Ăn_uống_6_hành.html", "size_text": "11.9 KB"}];
-    const grid = document.getElementById("listGrid");
-    const input = document.getElementById("searchInput");
-    const badge = document.getElementById("countBadge");
-    const empty = document.getElementById("emptyState");
+    const OWNER = "namnguyen7133-png";
+    const REPO = "thuc-pham-dinh-duong";
+    const BRANCH = "main";
+    const IGNORE_FILES = new Set(["index.html", "README.md", ".gitignore"]);
 
-    function render(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const filtered = q
-        ? ITEMS.filter(x =>
-            x.title.toLowerCase().includes(q) ||
-            x.name.toLowerCase().includes(q) ||
-            x.rel_path.toLowerCase().includes(q)
-          )
-        : ITEMS;
+    const searchInput = document.getElementById("searchInput");
+    const ignoreAccentsEl = document.getElementById("ignoreAccents");
+    const caseSensitiveEl = document.getElementById("caseSensitive");
+    const statusEl = document.getElementById("status");
+    const fileListEl = document.getElementById("fileList");
+    const resultsEl = document.getElementById("results");
+    const clearBtn = document.getElementById("clearBtn");
+    const guideBox = document.getElementById("guideBox");
 
-      badge.textContent = `Hiển thị ${filtered.length} / ${ITEMS.length} tệp`;
-      if (!filtered.length) {
-        grid.innerHTML = "";
-        empty.style.display = "block";
-        return;
+    const openEdgePcBtn = document.getElementById("openEdgePcBtn");
+    const openEdgeMobileBtn = document.getElementById("openEdgeMobileBtn");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+
+    openEdgePcBtn.onclick = () => {
+      guideBox.classList.add("show");
+      window.location.href = "microsoft-edge:" + window.location.href;
+    };
+
+    openEdgeMobileBtn.onclick = async () => {
+      const url = window.location.href;
+      try { await navigator.clipboard.writeText(url); } catch (_) {}
+      guideBox.classList.add("show");
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.href = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.microsoft.emmx;end";
+      } else {
+        window.location.href = "microsoft-edge:" + url;
       }
-      empty.style.display = "none";
-      grid.innerHTML = filtered.map(x => `
-        <a class="item" href="${encodeURI(x.rel_path)}">
-          <div>
-            <div class="item-title">${escapeHtml(x.title)}</div>
-            <div class="item-file">${escapeHtml(x.rel_path)}</div>
-          </div>
-          <div class="item-meta">
-            <span>${escapeHtml(x.size_text)}</span>
-            <span>Mở tệp →</span>
-          </div>
-        </a>
-      `).join("");
+    };
+
+    let docs = [];
+    let selectedFile = null;
+    let voices = [];
+    let isReading = false;
+    let currentLineIdx = 0;
+
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+      voiceSelect.innerHTML = "";
+      const viVoices = voices.filter(v => v.lang.toLowerCase().includes("vi"));
+      const list = viVoices.length ? viVoices : voices;
+      list.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.name.includes("HoaiMy") || v.name.includes("NamMinh")) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+    loadVoices();
+    if (typeof speechSynthesis !== "undefined") speechSynthesis.onvoiceschanged = loadVoices;
+
+    function removeAccents(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    input.addEventListener("input", e => render(e.target.value));
-    render("");
+    function highlightText(line, query, ignoreAccents, caseSensitive) {
+      if (!query) return escapeHtml(line);
+      const normLine = ignoreAccents ? removeAccents(line) : line;
+      const normQuery = ignoreAccents ? removeAccents(query) : query;
+      const haystack = caseSensitive ? normLine : normLine.toLowerCase();
+      const needle = caseSensitive ? normQuery : normQuery.toLowerCase();
+      if (!needle) return escapeHtml(line);
+
+      let result = "", i = 0;
+      while (i < line.length) {
+        const idx = haystack.indexOf(needle, i);
+        if (idx === -1) {
+          result += escapeHtml(line.slice(i));
+          break;
+        }
+        result += escapeHtml(line.slice(i, idx));
+        result += `<mark>${escapeHtml(line.slice(idx, idx + needle.length))}</mark>`;
+        i = idx + needle.length;
+      }
+      return result;
+    }
+
+    async function loadRepoFiles() {
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("Không thể tải cây thư mục từ GitHub API.");
+        const data = await res.json();
+
+        const files = (data.tree || []).filter(
+          item => item.type === "blob" && !IGNORE_FILES.has(item.path)
+        );
+
+        statusEl.textContent = `Đang tải ${files.length} tệp...`;
+
+        docs = await Promise.all(
+          files.map(async f => {
+            const encoded = encodeURIComponent(f.path).replace(/%2F/g, "/");
+            const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encoded}`;
+            const htmlUrl = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${encoded}`;
+            const textRes = await fetch(rawUrl);
+            const text = textRes.ok ? await textRes.text() : "";
+            return { name: f.path, htmlUrl, lines: text.split(/\r?\n/) };
+          })
+        );
+
+        if (docs.length > 0) selectedFile = docs[0].name;
+        statusEl.textContent = `Đã tải xong ${docs.length} tệp. Nhập ký tự/từ khóa để tìm kiếm.`;
+        renderFileBadges();
+        renderResults();
+      } catch (err) {
+        statusEl.textContent = "Lỗi: " + err.message;
+      }
+    }
+
+    function renderFileBadges() {
+      fileListEl.innerHTML = "";
+      const allBtn = document.createElement("span");
+      allBtn.className = "file-badge" + (selectedFile === null ? " active" : "");
+      allBtn.textContent = `Tất cả (${docs.length})`;
+      allBtn.onclick = () => { selectedFile = null; renderFileBadges(); renderResults(); };
+      fileListEl.appendChild(allBtn);
+
+      docs.forEach(doc => {
+        const badge = document.createElement("span");
+        badge.className = "file-badge" + (selectedFile === doc.name ? " active" : "");
+        badge.textContent = doc.name;
+        badge.onclick = () => {
+          stopReading();
+          selectedFile = selectedFile === doc.name ? null : doc.name;
+          renderFileBadges();
+          renderResults();
+        };
+        fileListEl.appendChild(badge);
+      });
+    }
+
+    function renderResults() {
+      const rawQuery = searchInput.value.trim();
+      const ignoreAccents = ignoreAccentsEl.checked;
+      const caseSensitive = caseSensitiveEl.checked;
+      const targetDocs = selectedFile ? docs.filter(d => d.name === selectedFile) : docs;
+
+      if (!rawQuery) {
+        if (selectedFile && targetDocs.length) {
+          const doc = targetDocs[0];
+          resultsEl.innerHTML = `
+            <div class="result-card">
+              <div class="result-header">
+                <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
+                <span class="match-count">${doc.lines.length} dòng</span>
+              </div>
+              ${doc.lines.map((line, idx) =>
+                `<div class="snippet"><span class="line-num">${idx + 1}</span>${escapeHtml(line)}</div>`
+              ).join("")}
+            </div>`;
+          bindReadClicks();
+        } else {
+          resultsEl.innerHTML = "";
+        }
+        return;
+      }
+
+      let normQuery = ignoreAccents ? removeAccents(rawQuery) : rawQuery;
+      if (!caseSensitive) normQuery = normQuery.toLowerCase();
+
+      let totalMatches = 0, matchedFiles = 0, html = "";
+
+      targetDocs.forEach(doc => {
+        const matchedLines = [];
+        doc.lines.forEach((line, idx) => {
+          if (!line.trim()) return;
+          let normLine = ignoreAccents ? removeAccents(line) : line;
+          if (!caseSensitive) normLine = normLine.toLowerCase();
+          if (normLine.includes(normQuery)) {
+            matchedLines.push({ lineNum: idx + 1, text: line });
+          }
+        });
+
+        if (matchedLines.length > 0) {
+          matchedFiles++;
+          totalMatches += matchedLines.length;
+          html += `
+            <div class="result-card">
+              <div class="result-header">
+                <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
+                <span class="match-count">${matchedLines.length} dòng khớp</span>
+              </div>
+              ${matchedLines.map(m =>
+                `<div class="snippet"><span class="line-num">#${m.lineNum}</span>${highlightText(m.text, rawQuery, ignoreAccents, caseSensitive)}</div>`
+              ).join("")}
+            </div>`;
+        }
+      });
+
+      statusEl.textContent = `Tìm thấy ${totalMatches} dòng khớp trong ${matchedFiles} tệp cho "${rawQuery}".`;
+      resultsEl.innerHTML = html || `<p style="color: var(--muted);">Không tìm thấy kết quả nào phù hợp.</p>`;
+      bindReadClicks();
+    }
+
+    function bindReadClicks() {
+      document.querySelectorAll(".snippet").forEach((el, idx) => {
+        el.onclick = () => startReadingFrom(idx);
+      });
+    }
+
+    function stopReading() {
+      isReading = false;
+      speechSynthesis.cancel();
+      document.querySelectorAll(".snippet.reading").forEach(el => el.classList.remove("reading"));
+    }
+
+    function startReadingFrom(startIndex = 0) {
+      const snippets = Array.from(document.querySelectorAll(".snippet"));
+      if (!snippets.length) return;
+      stopReading();
+      isReading = true;
+      currentLineIdx = startIndex;
+
+      function next() {
+        if (!isReading || currentLineIdx >= snippets.length) {
+          stopReading();
+          return;
+        }
+        document.querySelectorAll(".snippet.reading").forEach(el => el.classList.remove("reading"));
+        const el = snippets[currentLineIdx];
+        el.classList.add("reading");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        const cleanText = el.textContent.replace(/^#?\d+\s*/, "").replace(/[#*`]+/g, " ").trim();
+        if (!cleanText) { currentLineIdx++; next(); return; }
+
+        const u = new SpeechSynthesisUtterance(cleanText);
+        const chosen = voices.find(v => v.name === voiceSelect.value);
+        if (chosen) u.voice = chosen;
+        u.lang = "vi-VN";
+        u.rate = parseFloat(rateSelect.value) || 1;
+        u.onend = () => { if (isReading) { currentLineIdx++; next(); } };
+        u.onerror = () => { if (isReading) { currentLineIdx++; next(); } };
+        speechSynthesis.speak(u);
+      }
+      next();
+    }
+
+    playBtn.onclick = () => startReadingFrom(0);
+    pauseBtn.onclick = () => {
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      else if (speechSynthesis.speaking) speechSynthesis.pause();
+    };
+    stopBtn.onclick = stopReading;
+
+    searchInput.addEventListener("input", () => { stopReading(); renderResults(); });
+    ignoreAccentsEl.addEventListener("change", renderResults);
+    caseSensitiveEl.addEventListener("change", renderResults);
+    clearBtn.addEventListener("click", () => {
+      stopReading();
+      searchInput.value = "";
+      searchInput.focus();
+      renderResults();
+    });
+
+    loadRepoFiles();
   </script>
 </body>
 </html>
